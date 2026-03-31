@@ -1,0 +1,1057 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Canela – Tienda de Regalos</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;1,400;1,600&family=Crimson+Pro:ital,wght@0,300;0,400;1,300;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet"/>
+<script src="https://unpkg.com/lucide@0.383.0/dist/umd/lucide.js"></script>
+<style>
+:root {
+  --primary:       #8B4513;
+  --primary-light: #A0522D;
+  --accent:        #D4A76A;
+  --accent-light:  #F5DEB3;
+  --bg:            #FAF7F4;
+  --bg-dark:       #1A1208;
+  --text:          #2C1A0E;
+  --text-muted:    #8A7060;
+  --border:        #E8DDD4;
+  --shadow-sm:     0 2px 8px rgba(44,26,14,.06);
+  --shadow-md:     0 8px 32px rgba(44,26,14,.12);
+  --shadow-lg:     0 24px 64px rgba(44,26,14,.18);
+  --radius:        16px;
+  --radius-lg:     24px;
+  --ease:          cubic-bezier(.4,0,.2,1);
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+html{scroll-behavior:smooth;}
+body{font-family:'DM Sans',sans-serif;background:var(--bg);color:var(--text);overflow-x:hidden;min-height:100vh;}
+::-webkit-scrollbar{width:6px;}
+::-webkit-scrollbar-track{background:var(--bg);}
+::-webkit-scrollbar-thumb{background:var(--accent);border-radius:3px;}
+.serif{font-family:'Playfair Display',serif;}
+
+/* NAV */
+#navbar{
+  position:fixed;top:0;left:0;right:0;z-index:100;
+  display:flex;align-items:center;justify-content:space-between;
+  padding:1.5rem 3rem;
+  transition:all .4s var(--ease);
+  background:transparent;color:white;
+}
+#navbar.scrolled{
+  background:rgba(250,247,244,.94);
+  backdrop-filter:blur(20px);
+  padding:1rem 3rem;
+  box-shadow:var(--shadow-sm);
+  color:var(--text);
+}
+.nav-logo{font-family:'Playfair Display',serif;font-size:1.6rem;font-style:italic;font-weight:600;letter-spacing:.02em;transition:color .4s;}
+.nav-links{display:flex;gap:2rem;list-style:none;}
+.nav-links a{font-size:.8rem;font-weight:500;letter-spacing:.12em;text-transform:uppercase;text-decoration:none;color:inherit;opacity:.85;transition:opacity .2s;}
+.nav-links a:hover{opacity:1;}
+.nav-actions{display:flex;gap:.75rem;align-items:center;}
+.nav-btn{background:none;border:none;cursor:pointer;color:inherit;position:relative;padding:.5rem;border-radius:50%;transition:background .2s;display:flex;align-items:center;justify-content:center;}
+.nav-btn:hover{background:rgba(0,0,0,.07);}
+/* FIX: badge usa display:flex siempre, JS lo muestra/oculta */
+#cart-badge{
+  position:absolute;top:0;right:0;
+  width:18px;height:18px;
+  background:var(--accent);color:white;
+  border-radius:50%;font-size:.6rem;
+  display:none;align-items:center;justify-content:center;font-weight:700;
+}
+
+/* HERO */
+#hero{min-height:100vh;position:relative;display:flex;align-items:center;justify-content:center;overflow:hidden;}
+.hero-bg{position:absolute;inset:0;background:url('https://images.unsplash.com/photo-1513519245088-0e12902e35a0?auto=format&fit=crop&q=80&w=1600') center/cover no-repeat;}
+.hero-overlay{position:absolute;inset:0;background:linear-gradient(135deg,rgba(26,18,8,.72) 0%,rgba(139,69,19,.4) 100%);}
+.hero-content{position:relative;z-index:1;text-align:center;color:white;padding:2rem;animation:heroIn 1.2s var(--ease) both;}
+@keyframes heroIn{from{opacity:0;transform:translateY(30px);}to{opacity:1;transform:translateY(0);}}
+.hero-label{font-size:.75rem;letter-spacing:.25em;text-transform:uppercase;opacity:.7;margin-bottom:1rem;display:block;}
+.hero-title{font-family:'Playfair Display',serif;font-size:clamp(3rem,8vw,7rem);font-style:italic;font-weight:400;line-height:1.05;margin-bottom:1.5rem;}
+.hero-title strong{font-weight:600;display:block;}
+.hero-sub{font-family:'Crimson Pro',serif;font-size:1.25rem;opacity:.85;max-width:480px;margin:0 auto 2.5rem;line-height:1.6;}
+.btn-primary{display:inline-flex;align-items:center;gap:.75rem;background:white;color:var(--text);padding:1rem 2.5rem;border-radius:50px;font-size:.78rem;font-weight:500;letter-spacing:.12em;text-transform:uppercase;text-decoration:none;border:none;cursor:pointer;transition:all .3s var(--ease);box-shadow:0 4px 20px rgba(0,0,0,.2);}
+.btn-primary:hover{background:var(--accent);color:white;transform:translateY(-2px);box-shadow:0 8px 32px rgba(0,0,0,.3);}
+
+/* SECTIONS */
+section{padding:6rem 3rem;}
+.section-label{font-size:.72rem;letter-spacing:.22em;text-transform:uppercase;color:var(--accent);margin-bottom:.75rem;}
+.section-title{font-family:'Playfair Display',serif;font-size:clamp(2rem,4vw,3.2rem);font-style:italic;font-weight:400;line-height:1.15;}
+.section-header{display:flex;align-items:flex-end;justify-content:space-between;margin-bottom:3rem;gap:2rem;flex-wrap:wrap;}
+
+/* SEARCH */
+.search-wrapper{display:flex;align-items:center;gap:.5rem;background:white;border:1.5px solid var(--border);border-radius:50px;padding:.6rem 1.2rem;transition:border-color .2s,box-shadow .2s;max-width:280px;}
+.search-wrapper:focus-within{border-color:var(--accent);box-shadow:0 0 0 3px rgba(212,167,106,.15);}
+.search-wrapper input{border:none;outline:none;background:none;font-family:'DM Sans',sans-serif;font-size:.85rem;width:200px;color:var(--text);}
+.search-wrapper input::placeholder{color:var(--text-muted);}
+
+/* CATEGORIES */
+.categories-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem;}
+.cat-card{cursor:pointer;transition:transform .3s var(--ease);}
+.cat-card:hover{transform:translateY(-4px);}
+.cat-img-wrap{position:relative;aspect-ratio:3/4;overflow:hidden;border-radius:var(--radius-lg);margin-bottom:1rem;}
+.cat-img-wrap img{width:100%;height:100%;object-fit:cover;transition:transform .7s var(--ease);}
+.cat-card:hover .cat-img-wrap img{transform:scale(1.08);}
+.cat-overlay{position:absolute;inset:0;background:rgba(44,26,14,.08);transition:background .3s;}
+.cat-card:hover .cat-overlay{background:rgba(44,26,14,.25);}
+.cat-name{font-family:'Playfair Display',serif;font-size:1.2rem;font-style:italic;transition:color .2s;}
+.cat-card:hover .cat-name{color:var(--primary);}
+.cat-count{font-size:.75rem;color:var(--text-muted);margin-top:.25rem;}
+
+/* FILTER TABS */
+.filter-tabs{display:flex;gap:.5rem;flex-wrap:wrap;margin-bottom:2.5rem;}
+.filter-tab{padding:.5rem 1.25rem;border-radius:50px;border:1.5px solid var(--border);background:none;font-family:'DM Sans',sans-serif;font-size:.78rem;font-weight:500;letter-spacing:.05em;cursor:pointer;color:var(--text-muted);transition:all .25s;}
+.filter-tab:hover,.filter-tab.active{background:var(--primary);color:white;border-color:var(--primary);}
+
+/* PRODUCTS */
+.products-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:2rem;}
+.product-card{opacity:0;transform:translateY(20px);transition:opacity .5s var(--ease),transform .5s var(--ease);}
+.product-card.visible{opacity:1;transform:translateY(0);}
+.product-card.visible:hover{transform:translateY(-4px);}
+.prod-img-wrap{position:relative;aspect-ratio:1;overflow:hidden;border-radius:var(--radius-lg);background:white;margin-bottom:1.25rem;box-shadow:var(--shadow-sm);}
+.prod-img-wrap img{width:100%;height:100%;object-fit:cover;transition:transform .7s var(--ease);}
+.product-card:hover .prod-img-wrap img{transform:scale(1.06);}
+.prod-heart{position:absolute;top:1rem;right:1rem;width:40px;height:40px;background:rgba(255,255,255,.88);backdrop-filter:blur(8px);border-radius:50%;border:none;cursor:pointer;display:flex;align-items:center;justify-content:center;color:var(--text-muted);transition:all .25s;z-index:2;}
+.prod-heart:hover,.prod-heart.active{background:#FFF0F0;color:#E05555;}
+.add-cart-bar{position:absolute;bottom:0;left:0;right:0;padding:1rem;transform:translateY(100%);transition:transform .4s var(--ease);}
+.product-card:hover .add-cart-bar{transform:translateY(0);}
+.add-cart-btn{width:100%;padding:.875rem;background:var(--bg-dark);color:white;border:none;border-radius:var(--radius);font-family:'DM Sans',sans-serif;font-size:.72rem;font-weight:500;letter-spacing:.14em;text-transform:uppercase;cursor:pointer;transition:background .25s;}
+.add-cart-btn:hover{background:var(--primary);}
+.prod-category{font-size:.68rem;letter-spacing:.2em;text-transform:uppercase;color:var(--text-muted);margin-bottom:.3rem;}
+.prod-name{font-family:'Playfair Display',serif;font-size:1.05rem;font-style:italic;margin-bottom:.5rem;line-height:1.3;}
+.prod-bottom{display:flex;justify-content:space-between;align-items:center;}
+.stars{display:flex;gap:2px;}
+.prod-price{font-family:'Playfair Display',serif;font-size:1.3rem;font-style:italic;color:var(--primary);}
+.no-results{grid-column:1/-1;text-align:center;padding:3rem;color:var(--text-muted);font-family:'Crimson Pro',serif;font-size:1.1rem;}
+
+/* FEATURES */
+#features{background:var(--bg-dark);color:white;padding:3rem;}
+.features-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:2rem;text-align:center;}
+.feat-icon{width:48px;height:48px;background:rgba(212,167,106,.2);border-radius:50%;display:flex;align-items:center;justify-content:center;margin:0 auto 1rem;color:var(--accent);}
+.feat-title{font-size:.78rem;font-weight:500;letter-spacing:.1em;text-transform:uppercase;margin-bottom:.4rem;}
+.feat-desc{font-size:.82rem;opacity:.55;line-height:1.5;}
+
+/* NOSOTROS */
+#nosotros{background:linear-gradient(135deg,#F5EFE8 0%,#FAF7F4 100%);}
+.nosotros-grid{display:grid;grid-template-columns:1fr 1fr;gap:4rem;align-items:center;}
+.nosotros-img{border-radius:var(--radius-lg);overflow:hidden;aspect-ratio:4/5;box-shadow:var(--shadow-md);}
+.nosotros-img img{width:100%;height:100%;object-fit:cover;}
+.nosotros-text p{font-family:'Crimson Pro',serif;font-size:1.1rem;line-height:1.8;color:var(--text-muted);margin-bottom:1rem;}
+.nosotros-stats{display:flex;gap:2.5rem;margin-top:2rem;}
+.stat-num{font-family:'Playfair Display',serif;font-size:2rem;font-style:italic;color:var(--primary);font-weight:600;}
+.stat-label{font-size:.75rem;text-transform:uppercase;letter-spacing:.1em;color:var(--text-muted);}
+
+/* CART OVERLAY + SIDEBAR */
+#cart-overlay{position:fixed;inset:0;background:rgba(44,26,14,.5);z-index:299;opacity:0;pointer-events:none;transition:opacity .4s;backdrop-filter:blur(4px);}
+#cart-overlay.open{opacity:1;pointer-events:all;}
+#cart-sidebar{position:fixed;top:0;right:0;bottom:0;width:400px;background:white;z-index:300;transform:translateX(100%);transition:transform .4s var(--ease);box-shadow:var(--shadow-lg);display:flex;flex-direction:column;}
+#cart-sidebar.open{transform:translateX(0);}
+.cart-header{padding:1.5rem 1.75rem;border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;}
+.cart-title{font-family:'Playfair Display',serif;font-size:1.3rem;font-style:italic;}
+.cart-close{background:none;border:none;cursor:pointer;color:var(--text-muted);padding:.25rem;border-radius:50%;transition:color .2s;display:flex;align-items:center;justify-content:center;}
+.cart-close:hover{color:var(--text);}
+.cart-items{flex:1;overflow-y:auto;padding:1.5rem 1.75rem;}
+.cart-empty{text-align:center;padding:3rem 1rem;color:var(--text-muted);font-family:'Crimson Pro',serif;font-size:1.05rem;line-height:1.8;}
+.cart-empty svg{opacity:.2;margin-bottom:1rem;}
+.cart-item{display:flex;gap:1rem;padding:1rem 0;border-bottom:1px solid var(--border);animation:slideIn .3s var(--ease);}
+@keyframes slideIn{from{opacity:0;transform:translateX(16px);}to{opacity:1;transform:translateX(0);}}
+.cart-item-img{width:70px;height:70px;object-fit:cover;border-radius:12px;flex-shrink:0;}
+.cart-item-info{flex:1;min-width:0;}
+.cart-item-name{font-family:'Playfair Display',serif;font-size:.9rem;font-style:italic;margin-bottom:.25rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.cart-item-price{font-size:.8rem;color:var(--primary);font-weight:500;}
+.cart-item-qty{display:flex;align-items:center;gap:.5rem;margin-top:.5rem;}
+.qty-btn{width:26px;height:26px;border-radius:50%;border:1.5px solid var(--border);background:none;cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:.95rem;transition:all .2s;color:var(--text);font-weight:500;}
+.qty-btn:hover{border-color:var(--primary);color:var(--primary);}
+.qty-num{font-size:.85rem;font-weight:500;min-width:20px;text-align:center;}
+.cart-item-remove{background:none;border:none;cursor:pointer;color:var(--text-muted);padding:.25rem;transition:color .2s;align-self:flex-start;flex-shrink:0;display:flex;align-items:center;justify-content:center;}
+.cart-item-remove:hover{color:#E05555;}
+.cart-footer{padding:1.5rem 1.75rem;border-top:1px solid var(--border);}
+.cart-total{display:flex;justify-content:space-between;align-items:center;margin-bottom:1.25rem;}
+.cart-total-label{font-size:.78rem;text-transform:uppercase;letter-spacing:.1em;color:var(--text-muted);}
+.cart-total-price{font-family:'Playfair Display',serif;font-size:1.5rem;font-style:italic;color:var(--primary);}
+.checkout-btn{width:100%;padding:1rem;background:var(--primary);color:white;border:none;border-radius:50px;font-family:'DM Sans',sans-serif;font-size:.78rem;font-weight:500;letter-spacing:.12em;text-transform:uppercase;cursor:pointer;transition:all .3s;}
+.checkout-btn:hover{background:var(--primary-light);transform:translateY(-1px);}
+
+/* MODAL PAGO */
+#checkout-modal{position:fixed;inset:0;z-index:400;display:flex;align-items:center;justify-content:center;padding:1rem;background:rgba(44,26,14,.6);backdrop-filter:blur(8px);opacity:0;pointer-events:none;transition:opacity .35s;}
+#checkout-modal.open{opacity:1;pointer-events:all;}
+.checkout-card{background:white;border-radius:var(--radius-lg);padding:2.5rem;max-width:380px;width:100%;text-align:center;box-shadow:var(--shadow-lg);transform:scale(.95);transition:transform .35s var(--ease);}
+#checkout-modal.open .checkout-card{transform:scale(1);}
+.checkout-icon{width:64px;height:64px;background:#E8F5E8;border-radius:50%;display:flex;align-items:center;justify-content:center;margin:0 auto 1.5rem;color:#5A7A5A;}
+.checkout-title{font-family:'Playfair Display',serif;font-size:1.5rem;font-style:italic;margin-bottom:.75rem;}
+.checkout-msg{font-family:'Crimson Pro',serif;font-size:1.05rem;color:var(--text-muted);line-height:1.6;margin-bottom:1.5rem;}
+.checkout-back{background:var(--primary);color:white;border:none;border-radius:50px;padding:.875rem 2rem;font-family:'DM Sans',sans-serif;font-size:.78rem;font-weight:500;letter-spacing:.1em;text-transform:uppercase;cursor:pointer;transition:background .25s;}
+.checkout-back:hover{background:var(--primary-light);}
+
+/* TOAST */
+.toast-container{position:fixed;bottom:2rem;left:50%;transform:translateX(-50%);z-index:500;display:flex;flex-direction:column;gap:.5rem;align-items:center;pointer-events:none;}
+.toast{background:var(--bg-dark);color:white;padding:.8rem 1.4rem;border-radius:50px;font-size:.82rem;display:flex;align-items:center;gap:.65rem;box-shadow:var(--shadow-lg);white-space:nowrap;animation:toastIn .4s var(--ease) both;}
+.toast.out{animation:toastOut .4s var(--ease) both;}
+.toast-dot{width:8px;height:8px;border-radius:50%;background:var(--accent);flex-shrink:0;}
+@keyframes toastIn{from{opacity:0;transform:translateY(16px) scale(.95);}to{opacity:1;transform:translateY(0) scale(1);}}
+@keyframes toastOut{from{opacity:1;transform:translateY(0) scale(1);}to{opacity:0;transform:translateY(8px) scale(.95);}}
+
+/* CHAT FAB */
+.chat-fab{position:fixed;bottom:2rem;right:2rem;z-index:200;width:60px;height:60px;border-radius:50%;background:var(--primary);color:white;border:none;cursor:pointer;display:flex;align-items:center;justify-content:center;box-shadow:0 8px 24px rgba(139,69,19,.4);transition:all .3s var(--ease);}
+.chat-fab:hover{background:var(--primary-light);transform:scale(1.08);}
+.chat-pulse{position:absolute;inset:-4px;border-radius:50%;border:2px solid var(--accent);animation:chatPulse 2s infinite;}
+@keyframes chatPulse{0%,100%{opacity:.45;transform:scale(1);}50%{opacity:0;transform:scale(1.28);}}
+
+/* CHAT WINDOW */
+#chat-window{position:fixed;bottom:6.5rem;right:2rem;z-index:200;width:360px;background:white;border-radius:var(--radius-lg);box-shadow:var(--shadow-lg);display:flex;flex-direction:column;overflow:hidden;transform:translateY(16px) scale(.97);opacity:0;pointer-events:none;transition:all .35s var(--ease);max-height:520px;}
+#chat-window.open{transform:translateY(0) scale(1);opacity:1;pointer-events:all;}
+.chat-head{background:var(--primary);color:white;padding:1.1rem 1.25rem;display:flex;align-items:center;gap:.75rem;}
+.chat-avatar{width:38px;height:38px;border-radius:50%;background:rgba(255,255,255,.22);display:flex;align-items:center;justify-content:center;font-family:'Playfair Display',serif;font-size:1rem;font-style:italic;font-weight:600;}
+.chat-head-info{flex:1;}
+.chat-name{font-weight:500;font-size:.95rem;}
+.chat-status{font-size:.72rem;opacity:.75;display:flex;align-items:center;gap:.35rem;}
+.status-dot{width:6px;height:6px;border-radius:50%;background:#6EE7A0;display:inline-block;animation:blink 1.8s infinite;}
+@keyframes blink{0%,100%{opacity:1;}50%{opacity:.3;}}
+.chat-min{background:none;border:none;color:white;cursor:pointer;opacity:.7;padding:.25rem;transition:opacity .2s;display:flex;align-items:center;justify-content:center;}
+.chat-min:hover{opacity:1;}
+#chat-msgs{flex:1;overflow-y:auto;padding:1.25rem;display:flex;flex-direction:column;gap:1rem;background:#F9F5F2;}
+.msg{display:flex;gap:.6rem;max-width:88%;}
+.msg.user{flex-direction:row-reverse;align-self:flex-end;}
+.msg-av{
+  width:28px;height:28px;border-radius:50%;
+  /* FIX: var(--primary)/10 es CSS inválido → usar rgba */
+  background:rgba(212,167,106,.25);
+  flex-shrink:0;display:flex;align-items:center;justify-content:center;font-size:.7rem;font-weight:600;
+}
+.msg.user .msg-av{background:rgba(139,69,19,.12);}
+.msg-bubble{padding:.75rem 1rem;border-radius:16px;font-size:.85rem;line-height:1.55;}
+.msg.ai  .msg-bubble{background:white;color:var(--text);border-top-left-radius:4px;box-shadow:var(--shadow-sm);}
+.msg.user .msg-bubble{background:var(--primary);color:white;border-top-right-radius:4px;}
+.typing-wrap{display:flex;gap:4px;align-items:center;padding:.875rem 1rem;}
+.typing-dot{width:7px;height:7px;border-radius:50%;background:var(--text-muted);animation:tdot 1.2s infinite;}
+.typing-dot:nth-child(2){animation-delay:.2s;}
+.typing-dot:nth-child(3){animation-delay:.4s;}
+@keyframes tdot{0%,80%,100%{transform:translateY(0);opacity:.4;}40%{transform:translateY(-6px);opacity:1;}}
+.chat-form-wrap{padding:.875rem 1rem;border-top:1px solid var(--border);display:flex;gap:.6rem;background:white;}
+.chat-input-el{flex:1;border:1.5px solid var(--border);border-radius:50px;padding:.625rem 1rem;font-family:'DM Sans',sans-serif;font-size:.85rem;outline:none;background:var(--bg);transition:border-color .2s;color:var(--text);}
+.chat-input-el:focus{border-color:var(--accent);}
+.chat-send-btn{width:38px;height:38px;border-radius:50%;background:var(--primary);color:white;border:none;cursor:pointer;flex-shrink:0;display:flex;align-items:center;justify-content:center;transition:all .25s;}
+.chat-send-btn:hover{background:var(--primary-light);transform:scale(1.05);}
+.chat-send-btn:disabled{opacity:.45;cursor:not-allowed;transform:none;}
+
+/* FOOTER */
+footer{background:var(--bg-dark);color:rgba(255,255,255,.75);padding:4rem 3rem 2rem;}
+.footer-grid{display:grid;grid-template-columns:2fr 1fr 1fr;gap:4rem;margin-bottom:3rem;}
+.footer-logo{color:white;margin-bottom:1rem;display:block;}
+.footer-brand p{font-family:'Crimson Pro',serif;font-size:1rem;line-height:1.7;opacity:.6;}
+.footer-col h4{font-size:.72rem;font-weight:500;letter-spacing:.18em;text-transform:uppercase;color:white;margin-bottom:1.25rem;}
+.footer-col ul{list-style:none;display:flex;flex-direction:column;gap:.6rem;}
+.footer-col ul a{text-decoration:none;color:inherit;font-size:.88rem;opacity:.65;transition:opacity .2s;}
+.footer-col ul a:hover{opacity:1;}
+.footer-bottom{border-top:1px solid rgba(255,255,255,.1);padding-top:1.5rem;display:flex;justify-content:space-between;align-items:center;font-size:.78rem;opacity:.45;}
+.social-links{display:flex;gap:.75rem;}
+.social-link{width:36px;height:36px;border-radius:50%;border:1px solid rgba(255,255,255,.15);display:flex;align-items:center;justify-content:center;color:white;transition:all .25s;cursor:pointer;}
+.social-link:hover{background:var(--accent);border-color:var(--accent);}
+
+/* ═══ HERO CAROUSEL ═══ */
+.hero-slide{
+  position:absolute;inset:0;
+  background-size:cover;background-position:center;background-repeat:no-repeat;
+  opacity:0;transition:opacity 1.2s var(--ease);
+}
+.hero-slide.active{opacity:1;}
+.hero-dots{
+  position:absolute;bottom:2.5rem;left:50%;transform:translateX(-50%);
+  display:flex;gap:.6rem;z-index:2;
+}
+.hero-dot{
+  width:8px;height:8px;border-radius:50%;
+  background:rgba(255,255,255,.4);border:none;cursor:pointer;
+  transition:all .3s;padding:0;
+}
+.hero-dot.active{background:white;width:24px;border-radius:4px;}
+.hero-arrows{position:absolute;bottom:50%;transform:translateY(50%);width:100%;display:flex;justify-content:space-between;padding:0 1.5rem;z-index:2;}
+.hero-arrow{
+  width:44px;height:44px;border-radius:50%;
+  background:rgba(255,255,255,.18);backdrop-filter:blur(8px);
+  border:1.5px solid rgba(255,255,255,.3);color:white;
+  cursor:pointer;display:flex;align-items:center;justify-content:center;
+  transition:all .25s;
+}
+.hero-arrow:hover{background:rgba(255,255,255,.35);}
+
+/* ═══ BANNER INSPIRACION ═══ */
+#banner-inspiracion{
+  position:relative;height:480px;overflow:hidden;
+  display:flex;align-items:center;justify-content:center;
+}
+.banner-img{
+  position:absolute;inset:0;
+  background:url('https://images.unsplash.com/photo-1535274369571-4c3b285db9f5?auto=format&fit=crop&q=80&w=1600') center/cover no-repeat;
+  transform:scale(1.04);transition:transform 8s var(--ease);
+}
+#banner-inspiracion:hover .banner-img{transform:scale(1);}
+.banner-overlay{
+  position:absolute;inset:0;
+  background:linear-gradient(to right,rgba(26,18,8,.78) 0%,rgba(26,18,8,.3) 60%,transparent 100%);
+}
+.banner-content{
+  position:relative;z-index:1;color:white;
+  max-width:520px;padding:3rem;text-align:left;
+  align-self:center;
+}
+.banner-quote{
+  font-family:'Playfair Display',serif;
+  font-size:clamp(1.6rem,3.5vw,2.6rem);
+  font-style:italic;font-weight:400;
+  line-height:1.3;margin-bottom:1.5rem;
+}
+.banner-quote em{color:var(--accent-light);}
+.banner-sub{
+  font-family:'Crimson Pro',serif;
+  font-size:1.05rem;opacity:.8;margin-bottom:2rem;line-height:1.6;
+}
+
+/* ═══ LOOKBOOK / GALERIA ═══ */
+#galeria{padding:6rem 3rem;background:var(--bg);}
+.galeria-header{text-align:center;margin-bottom:3rem;}
+.galeria-header .section-label{justify-content:center;display:flex;}
+
+/* Grid masonry simulado con CSS columns */
+.lookbook-grid{
+  columns:3;column-gap:1rem;
+}
+.lookbook-item{
+  break-inside:avoid;margin-bottom:1rem;
+  border-radius:var(--radius);overflow:hidden;
+  position:relative;cursor:pointer;
+  display:block;
+}
+.lookbook-item img{
+  width:100%;display:block;
+  transition:transform .6s var(--ease);
+}
+.lookbook-item:hover img{transform:scale(1.05);}
+.lookbook-overlay{
+  position:absolute;inset:0;
+  background:rgba(26,18,8,0);
+  display:flex;align-items:flex-end;
+  transition:background .35s;
+}
+.lookbook-item:hover .lookbook-overlay{background:rgba(26,18,8,.42);}
+.lookbook-caption{
+  padding:1.25rem;color:white;
+  transform:translateY(8px);opacity:0;
+  transition:all .35s var(--ease);
+}
+.lookbook-item:hover .lookbook-caption{transform:translateY(0);opacity:1;}
+.lookbook-caption h4{
+  font-family:'Playfair Display',serif;
+  font-size:1rem;font-style:italic;margin-bottom:.25rem;
+}
+.lookbook-caption p{font-size:.75rem;opacity:.75;}
+
+/* Lightbox */
+#lightbox{
+  position:fixed;inset:0;z-index:600;
+  background:rgba(10,6,3,.92);backdrop-filter:blur(12px);
+  display:flex;align-items:center;justify-content:center;
+  opacity:0;pointer-events:none;transition:opacity .35s;
+  padding:2rem;
+}
+#lightbox.open{opacity:1;pointer-events:all;}
+#lightbox img{
+  max-width:min(900px,90vw);max-height:85vh;
+  border-radius:var(--radius);object-fit:contain;
+  box-shadow:var(--shadow-lg);
+  transform:scale(.95);transition:transform .35s var(--ease);
+}
+#lightbox.open img{transform:scale(1);}
+.lb-close{
+  position:absolute;top:1.5rem;right:1.5rem;
+  width:44px;height:44px;border-radius:50%;
+  background:rgba(255,255,255,.12);border:none;color:white;
+  cursor:pointer;display:flex;align-items:center;justify-content:center;
+  transition:background .2s;
+}
+.lb-close:hover{background:rgba(255,255,255,.25);}
+.lb-info{
+  position:absolute;bottom:2rem;left:50%;transform:translateX(-50%);
+  color:white;text-align:center;
+}
+.lb-info h3{font-family:'Playfair Display',serif;font-style:italic;font-size:1.2rem;margin-bottom:.25rem;}
+.lb-info p{font-size:.8rem;opacity:.6;}
+.lb-nav{
+  position:absolute;top:50%;transform:translateY(-50%);
+  width:44px;height:44px;border-radius:50%;
+  background:rgba(255,255,255,.12);border:none;color:white;
+  cursor:pointer;display:flex;align-items:center;justify-content:center;
+  transition:background .2s;
+}
+.lb-nav:hover{background:rgba(255,255,255,.25);}
+#lb-prev{left:1.5rem;}
+#lb-next{right:1.5rem;}
+
+/* RESPONSIVE */
+@media(max-width:900px){
+  #navbar{padding:1.25rem 1.5rem;}
+  #navbar.scrolled{padding:.875rem 1.5rem;}
+  .nav-links{display:none;}
+  section{padding:4rem 1.5rem;}
+  .categories-grid{grid-template-columns:repeat(2,1fr);}
+  .products-grid{grid-template-columns:repeat(2,1fr);}
+  .features-grid{grid-template-columns:repeat(2,1fr);gap:1.5rem;}
+  .nosotros-grid{grid-template-columns:1fr;}
+  .footer-grid{grid-template-columns:1fr;gap:2rem;}
+  #cart-sidebar{width:100%;max-width:400px;}
+  #chat-window{width:calc(100vw - 2rem);right:1rem;bottom:5.5rem;}
+}
+@media(max-width:520px){
+  .categories-grid,.products-grid,.features-grid{grid-template-columns:1fr;}
+  .section-header{flex-direction:column;align-items:flex-start;}
+  .nosotros-stats{gap:1.5rem;}
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav id="navbar">
+  <span class="nav-logo serif">Canela</span>
+  <ul class="nav-links">
+    <li><a href="#categorias">Colecciones</a></li>
+    <li><a href="#productos">Productos</a></li>
+    <li><a href="#nosotros">Nosotros</a></li>
+    <li><a href="#contacto">Contacto</a></li>
+  </ul>
+  <div class="nav-actions">
+    <button class="nav-btn" id="search-nav-btn" title="Buscar">
+      <i data-lucide="search" style="width:20px;height:20px"></i>
+    </button>
+    <button class="nav-btn" id="cart-btn" title="Carrito">
+      <i data-lucide="shopping-bag" style="width:20px;height:20px"></i>
+      <span id="cart-badge">0</span>
+    </button>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-overlay"></div>
+  <div class="hero-content">
+    <span class="hero-label">Tienda de Regalos · Medellín, Colombia</span>
+    <h1 class="hero-title">El regalo <strong>perfecto</strong></h1>
+    <p class="hero-sub">Aromas, texturas y detalles artesanales que convierten cada momento en un recuerdo eterno.</p>
+    <button class="btn-primary" onclick="document.getElementById('productos').scrollIntoView({behavior:'smooth'})">
+      Explorar colección
+      <i data-lucide="arrow-right" style="width:16px;height:16px"></i>
+    </button>
+  </div>
+</section>
+
+<!-- FEATURES -->
+<div id="features">
+  <div class="features-grid">
+    <div>
+      <div class="feat-icon"><i data-lucide="gift" style="width:22px;height:22px"></i></div>
+      <div class="feat-title">Empaque premium</div>
+      <div class="feat-desc">Cada orden llega envuelta a mano con papel kraft y lazo de seda</div>
+    </div>
+    <div>
+      <div class="feat-icon"><i data-lucide="truck" style="width:22px;height:22px"></i></div>
+      <div class="feat-title">Envío rápido</div>
+      <div class="feat-desc">Entrega en Medellín en 24h · Nacional en 3-5 días hábiles</div>
+    </div>
+    <div>
+      <div class="feat-icon"><i data-lucide="shield-check" style="width:22px;height:22px"></i></div>
+      <div class="feat-title">Compra segura</div>
+      <div class="feat-desc">Pagos con PSE, tarjeta o Nequi. Devoluciones sin costo</div>
+    </div>
+    <div>
+      <div class="feat-icon"><i data-lucide="sparkles" style="width:22px;height:22px"></i></div>
+      <div class="feat-title">100% artesanal</div>
+      <div class="feat-desc">Artículos de artesanos colombianos y marcas boutique seleccionadas</div>
+    </div>
+  </div>
+</div>
+
+<!-- CATEGORÍAS -->
+<section id="categorias">
+  <div class="section-header">
+    <div>
+      <p class="section-label">Nuestras líneas</p>
+      <h2 class="section-title serif">Colecciones</h2>
+    </div>
+  </div>
+  <div class="categories-grid" id="categories-grid"></div>
+</section>
+
+<!-- PRODUCTOS -->
+<section id="productos">
+  <div class="section-header">
+    <div>
+      <p class="section-label">Selección destacada</p>
+      <h2 class="section-title serif">Productos</h2>
+    </div>
+    <div class="search-wrapper">
+      <i data-lucide="search" style="width:16px;height:16px;color:var(--text-muted);flex-shrink:0"></i>
+      <input type="text" id="search-input" placeholder="Buscar productos…" />
+    </div>
+  </div>
+  <div class="filter-tabs" id="filter-tabs"></div>
+  <div class="products-grid" id="products-grid"></div>
+</section>
+
+<!-- NOSOTROS -->
+<section id="nosotros">
+  <div class="nosotros-grid">
+    <div class="nosotros-img">
+      <img src="https://images.unsplash.com/photo-1556760544-74068565f05c?auto=format&fit=crop&q=80&w=800" alt="Taller Canela" loading="lazy" referrerpolicy="no-referrer"/>
+    </div>
+    <div class="nosotros-text">
+      <p class="section-label">Nuestra historia</p>
+      <h2 class="section-title serif" style="margin-bottom:1.5rem">Hecho con amor en Medellín</h2>
+      <p>Canela nació en 2018 del sueño de crear regalos que digan lo que las palabras no pueden. Cada pieza ha sido seleccionada o elaborada por manos artesanas colombianas.</p>
+      <p>Creemos que regalar es un arte, y estamos aquí para ayudarte a dominarlo, sin importar la ocasión ni el presupuesto.</p>
+      <div class="nosotros-stats">
+        <div><div class="stat-num serif">+2K</div><div class="stat-label">Clientes felices</div></div>
+        <div><div class="stat-num serif">6+</div><div class="stat-label">Años de historia</div></div>
+        <div><div class="stat-num serif">100%</div><div class="stat-label">Artesanal</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer id="contacto">
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <span class="nav-logo serif footer-logo">Canela</span>
+      <p>Tienda boutique de regalos artesanales en el corazón de Medellín. Cada pieza cuenta una historia de amor y detalle colombiano.</p>
+    </div>
+    <div class="footer-col">
+      <h4>Tienda</h4>
+      <ul>
+        <li><a href="#categorias">Velas & Aromas</a></li>
+        <li><a href="#categorias">Decoración</a></li>
+        <li><a href="#categorias">Cuidado Personal</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Ayuda</h4>
+      <ul>
+        <li><a href="#">Cómo comprar</a></li>
+        <li><a href="#">Política de envíos</a></li>
+        <li><a href="#">Devoluciones</a></li>
+        <li><a href="#contacto">Contáctanos</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2025 Canela · Todos los derechos reservados</span>
+    <div class="social-links">
+      <span class="social-link"><i data-lucide="instagram" style="width:16px;height:16px"></i></span>
+      <span class="social-link"><i data-lucide="facebook" style="width:16px;height:16px"></i></span>
+      <span class="social-link"><i data-lucide="twitter" style="width:16px;height:16px"></i></span>
+    </div>
+  </div>
+</footer>
+
+<!-- CART -->
+<div id="cart-overlay"></div>
+<aside id="cart-sidebar">
+  <div class="cart-header">
+    <h2 class="cart-title serif">Mi carrito</h2>
+    <button class="cart-close" id="cart-close">
+      <i data-lucide="x" style="width:20px;height:20px"></i>
+    </button>
+  </div>
+  <div class="cart-items" id="cart-items">
+    <div class="cart-empty">
+      <svg viewBox="0 0 24 24" style="width:44px;height:44px;stroke:var(--text-muted);fill:none;stroke-width:1.5;display:block;margin:0 auto 1rem"><path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 01-8 0"/></svg>
+      Tu carrito está vacío.<br/><small>¡Encuentra el regalo perfecto!</small>
+    </div>
+  </div>
+  <div class="cart-footer" id="cart-footer" style="display:none">
+    <div class="cart-total">
+      <span class="cart-total-label">Total</span>
+      <span class="cart-total-price" id="cart-total">$0</span>
+    </div>
+    <button class="checkout-btn" id="checkout-btn">Ir al pago</button>
+  </div>
+</aside>
+
+<!-- MODAL PAGO -->
+<div id="checkout-modal">
+  <div class="checkout-card">
+    <div class="checkout-icon">
+      <svg viewBox="0 0 24 24" style="width:28px;height:28px;fill:none;stroke:#5A7A5A;stroke-width:2.5"><polyline points="20 6 9 17 4 12"/></svg>
+    </div>
+    <h3 class="checkout-title serif">¡Pedido recibido!</h3>
+    <p class="checkout-msg">Con mucho gusto procesamos tu orden. Recibirás un correo de confirmación muy pronto. ¡Gracias por elegir Canela! 🕯️</p>
+    <button class="checkout-back" id="checkout-back">Seguir comprando</button>
+  </div>
+</div>
+
+<!-- TOAST -->
+<div class="toast-container" id="toast-container"></div>
+
+<!-- CHAT FAB -->
+<button class="chat-fab" id="chat-toggle" aria-label="Abrir chat">
+  <div class="chat-pulse"></div>
+  <i data-lucide="message-circle" style="width:26px;height:26px"></i>
+</button>
+
+<!-- CHAT WINDOW -->
+<div id="chat-window">
+  <div class="chat-head">
+    <div class="chat-avatar">C</div>
+    <div class="chat-head-info">
+      <div class="chat-name">Canela IA</div>
+      <div class="chat-status"><span class="status-dot"></span>En línea</div>
+    </div>
+    <button class="chat-min" id="chat-minimize" aria-label="Minimizar">
+      <i data-lucide="minus" style="width:18px;height:18px"></i>
+    </button>
+  </div>
+  <div id="chat-msgs"></div>
+  <div class="chat-form-wrap">
+    <input class="chat-input-el" id="chat-input" type="text" placeholder="Escríbeme aquí…" autocomplete="off"/>
+    <button class="chat-send-btn" id="chat-send" aria-label="Enviar">
+      <i data-lucide="send" style="width:16px;height:16px"></i>
+    </button>
+  </div>
+</div>
+
+<script>
+// ══════════════════════════════════════════════
+//  DATOS
+// ══════════════════════════════════════════════
+const CATEGORIES = [
+  { id:1, name:'Velas & Aromas',   image:'https://images.unsplash.com/photo-1603006905003-be475563bc59?auto=format&fit=crop&q=80&w=800' },
+  { id:2, name:'Decoración',       image:'https://images.unsplash.com/photo-1581539250439-c96689b516dd?auto=format&fit=crop&q=80&w=800' },
+  { id:3, name:'Cuidado Personal', image:'https://images.unsplash.com/photo-1556228578-0d85b1a4d571?auto=format&fit=crop&q=80&w=800' },
+];
+const PRODUCTS = [
+  { id:1, name:'Vela Canela & Naranja',       price:24000, category:'Velas & Aromas',   image:'https://images.unsplash.com/photo-1602874801007-bd458bb1b8b6?auto=format&fit=crop&q=80&w=600', rating:5 },
+  { id:2, name:'Vela Sándalo & Vainilla',     price:28000, category:'Velas & Aromas',   image:'https://images.unsplash.com/photo-1519587170-3eca18e8d549?auto=format&fit=crop&q=80&w=600', rating:4 },
+  { id:3, name:'Kit de Velas Aromáticas x3',  price:58000, category:'Velas & Aromas',   image:'https://images.unsplash.com/photo-1587888637140-849b25e25d7d?auto=format&fit=crop&q=80&w=600', rating:5 },
+  { id:4, name:'Set de Cerámica Minimalista', price:42500, category:'Decoración',       image:'https://images.unsplash.com/photo-1610701596007-11502861dcfa?auto=format&fit=crop&q=80&w=600', rating:5 },
+  { id:5, name:'Florero de Cerámica',         price:45000, category:'Decoración',       image:'https://images.unsplash.com/photo-1578500494198-246f612d3b3d?auto=format&fit=crop&q=80&w=600', rating:5 },
+  { id:6, name:'Difusor Rattan Bergamota',    price:35000, category:'Decoración',       image:'https://images.unsplash.com/photo-1572635196237-14b3f281503f?auto=format&fit=crop&q=80&w=600', rating:4 },
+  { id:7, name:'Aceite Esencial de Lavanda',  price:18000, category:'Cuidado Personal', image:'https://images.unsplash.com/photo-1608571423902-eed4a5ad8108?auto=format&fit=crop&q=80&w=600', rating:4 },
+  { id:8, name:'Crema Corporal de Jazmín',    price:32000, category:'Cuidado Personal', image:'https://images.unsplash.com/photo-1612817288484-6f916006741a?auto=format&fit=crop&q=80&w=600', rating:4 },
+];
+
+// ══════════════════════════════════════════════
+//  ESTADO
+// ══════════════════════════════════════════════
+let cart         = [];
+let wishlist     = new Set();
+let activeFilter = 'Todos';
+let searchQuery  = '';
+
+// ══════════════════════════════════════════════
+//  HELPERS
+// ══════════════════════════════════════════════
+const fmt = n => '$' + n.toLocaleString('es-CO');
+
+// FIX PRINCIPAL: lucide UMD no acepta { nodes:[...] }
+// Siempre llamar sin argumentos para escanear todo el DOM
+function refreshIcons() {
+  try { lucide.createIcons(); } catch(e) {}
+}
+
+function showToast(msg) {
+  const c  = document.getElementById('toast-container');
+  const el = document.createElement('div');
+  el.className = 'toast';
+  el.innerHTML = `<span class="toast-dot"></span>${msg}`;
+  c.appendChild(el);
+  setTimeout(() => {
+    el.classList.add('out');
+    setTimeout(() => el.remove(), 400);
+  }, 2800);
+}
+
+// ══════════════════════════════════════════════
+//  NAVBAR
+// ══════════════════════════════════════════════
+window.addEventListener('scroll', () => {
+  document.getElementById('navbar').classList.toggle('scrolled', window.scrollY > 60);
+});
+
+// FIX: search-nav-btn no tenía listener
+document.getElementById('search-nav-btn').addEventListener('click', () => {
+  document.getElementById('productos').scrollIntoView({ behavior:'smooth' });
+  setTimeout(() => document.getElementById('search-input').focus(), 600);
+});
+
+// ══════════════════════════════════════════════
+//  CATEGORÍAS
+// ══════════════════════════════════════════════
+document.getElementById('categories-grid').innerHTML = CATEGORIES.map(c => `
+  <div class="cat-card" onclick="applyFilter('${c.name}')">
+    <div class="cat-img-wrap">
+      <img src="${c.image}" alt="${c.name}" loading="lazy" referrerpolicy="no-referrer"/>
+      <div class="cat-overlay"></div>
+    </div>
+    <h3 class="cat-name serif">${c.name}</h3>
+    <p class="cat-count">${PRODUCTS.filter(p=>p.category===c.name).length} productos</p>
+  </div>
+`).join('');
+
+// ══════════════════════════════════════════════
+//  FILTER TABS
+// ══════════════════════════════════════════════
+const allCats = ['Todos', ...new Set(PRODUCTS.map(p=>p.category))];
+document.getElementById('filter-tabs').innerHTML = allCats.map(c =>
+  `<button class="filter-tab${c==='Todos'?' active':''}" data-cat="${c}">${c}</button>`
+).join('');
+
+document.getElementById('filter-tabs').addEventListener('click', e => {
+  const tab = e.target.closest('.filter-tab');
+  if (tab) applyFilter(tab.dataset.cat);
+});
+
+function applyFilter(cat) {
+  activeFilter = cat;
+  document.querySelectorAll('.filter-tab').forEach(t =>
+    t.classList.toggle('active', t.dataset.cat === cat)
+  );
+  renderProducts();
+}
+
+// ══════════════════════════════════════════════
+//  BÚSQUEDA
+// ══════════════════════════════════════════════
+document.getElementById('search-input').addEventListener('input', e => {
+  searchQuery = e.target.value.toLowerCase().trim();
+  renderProducts();
+});
+
+// ══════════════════════════════════════════════
+//  RENDER PRODUCTOS
+//  FIX: se usan SVG inline para las estrellas y corazón
+//  (evita depender de lucide en contenido dinámico)
+// ══════════════════════════════════════════════
+function starSVG(filled) {
+  const f = filled ? '#D4A76A' : 'none';
+  const s = filled ? '#D4A76A' : '#CCC';
+  return `<svg viewBox="0 0 24 24" style="width:12px;height:12px;fill:${f};stroke:${s};stroke-width:2"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>`;
+}
+function heartSVG(active) {
+  const f = active ? '#E05555' : 'none';
+  const s = active ? '#E05555' : 'currentColor';
+  return `<svg viewBox="0 0 24 24" style="width:16px;height:16px;fill:${f};stroke:${s};stroke-width:2"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>`;
+}
+function xSVG() {
+  return `<svg viewBox="0 0 24 24" style="width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>`;
+}
+
+function renderProducts() {
+  const grid = document.getElementById('products-grid');
+  let list   = PRODUCTS;
+  if (activeFilter !== 'Todos') list = list.filter(p => p.category === activeFilter);
+  if (searchQuery)              list = list.filter(p =>
+    p.name.toLowerCase().includes(searchQuery) ||
+    p.category.toLowerCase().includes(searchQuery)
+  );
+
+  if (!list.length) {
+    grid.innerHTML = `<div class="no-results">Sin resultados para "<strong>${searchQuery || activeFilter}</strong>".</div>`;
+    return;
+  }
+
+  grid.innerHTML = list.map(p => `
+    <div class="product-card" data-id="${p.id}">
+      <div class="prod-img-wrap">
+        <img src="${p.image}" alt="${p.name}" loading="lazy" referrerpolicy="no-referrer"/>
+        <button class="prod-heart${wishlist.has(p.id)?' active':''}" data-wish="${p.id}" aria-label="Favoritos">
+          ${heartSVG(wishlist.has(p.id))}
+        </button>
+        <div class="add-cart-bar">
+          <button class="add-cart-btn" data-add="${p.id}">Añadir al carrito</button>
+        </div>
+      </div>
+      <p class="prod-category">${p.category}</p>
+      <h3 class="prod-name serif">${p.name}</h3>
+      <div class="prod-bottom">
+        <div class="stars">${Array.from({length:5},(_,i)=>starSVG(i<p.rating)).join('')}</div>
+        <span class="prod-price serif">${fmt(p.price)}</span>
+      </div>
+    </div>
+  `).join('');
+
+  // Reveal animation
+  const io = new IntersectionObserver(entries => {
+    entries.forEach((e,i) => {
+      if (e.isIntersecting) {
+        setTimeout(() => e.target.classList.add('visible'), i * 70);
+        io.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.08 });
+  grid.querySelectorAll('.product-card').forEach(c => io.observe(c));
+
+  // Listeners add-to-cart
+  grid.querySelectorAll('[data-add]').forEach(btn =>
+    btn.addEventListener('click', () => addToCart(+btn.dataset.add))
+  );
+  // Listeners wishlist
+  grid.querySelectorAll('[data-wish]').forEach(btn =>
+    btn.addEventListener('click', () => {
+      const id  = +btn.dataset.wish;
+      const act = wishlist.has(id);
+      if (act) { wishlist.delete(id); showToast('Eliminado de favoritos'); }
+      else      { wishlist.add(id);   showToast('¡Añadido a favoritos! ❤️'); }
+      btn.classList.toggle('active', !act);
+      btn.innerHTML = heartSVG(!act);
+    })
+  );
+}
+
+renderProducts();
+
+// ══════════════════════════════════════════════
+//  CARRITO
+// ══════════════════════════════════════════════
+function addToCart(id) {
+  const product = PRODUCTS.find(p => p.id === id);
+  if (!product) return;
+  const item = cart.find(i => i.product.id === id);
+  if (item) item.qty++;
+  else cart.push({ product, qty: 1 });
+  renderCart();
+  showToast(`${product.name} añadido 🛍️`);
+  openCart();
+}
+
+// Exponemos globalmente para los onclick inline del carrito
+window.removeFromCart = function(id) {
+  cart = cart.filter(i => i.product.id !== id);
+  renderCart();
+};
+window.changeQty = function(id, delta) {
+  const item = cart.find(i => i.product.id === id);
+  if (!item) return;
+  item.qty = Math.max(1, item.qty + delta);
+  renderCart();
+};
+
+function renderCart() {
+  const badge    = document.getElementById('cart-badge');
+  const itemsEl  = document.getElementById('cart-items');
+  const footerEl = document.getElementById('cart-footer');
+  const totalEl  = document.getElementById('cart-total');
+
+  const totalQty   = cart.reduce((s,i) => s + i.qty, 0);
+  const totalPrice = cart.reduce((s,i) => s + i.product.price * i.qty, 0);
+
+  // Badge
+  badge.textContent    = totalQty;
+  badge.style.display  = totalQty ? 'flex' : 'none';
+
+  if (!cart.length) {
+    itemsEl.innerHTML = `
+      <div class="cart-empty">
+        <svg viewBox="0 0 24 24" style="width:44px;height:44px;stroke:var(--text-muted);fill:none;stroke-width:1.5;display:block;margin:0 auto 1rem">
+          <path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z"/>
+          <line x1="3" y1="6" x2="21" y2="6"/>
+          <path d="M16 10a4 4 0 01-8 0"/>
+        </svg>
+        Tu carrito está vacío.<br/><small>¡Encuentra el regalo perfecto!</small>
+      </div>`;
+    footerEl.style.display = 'none';
+    return;
+  }
+
+  totalEl.textContent    = fmt(totalPrice);
+  footerEl.style.display = 'block';
+
+  itemsEl.innerHTML = cart.map(i => `
+    <div class="cart-item">
+      <img class="cart-item-img" src="${i.product.image}" alt="${i.product.name}" referrerpolicy="no-referrer"/>
+      <div class="cart-item-info">
+        <div class="cart-item-name serif">${i.product.name}</div>
+        <div class="cart-item-price">${fmt(i.product.price)}</div>
+        <div class="cart-item-qty">
+          <button class="qty-btn" onclick="changeQty(${i.product.id},-1)">−</button>
+          <span class="qty-num">${i.qty}</span>
+          <button class="qty-btn" onclick="changeQty(${i.product.id},1)">+</button>
+        </div>
+      </div>
+      <button class="cart-item-remove" onclick="removeFromCart(${i.product.id})" aria-label="Eliminar">
+        ${xSVG()}
+      </button>
+    </div>
+  `).join('');
+}
+
+function openCart() {
+  document.getElementById('cart-sidebar').classList.add('open');
+  document.getElementById('cart-overlay').classList.add('open');
+  document.body.style.overflow = 'hidden';
+}
+function closeCart() {
+  document.getElementById('cart-sidebar').classList.remove('open');
+  document.getElementById('cart-overlay').classList.remove('open');
+  document.body.style.overflow = '';
+}
+
+document.getElementById('cart-btn').addEventListener('click', openCart);
+document.getElementById('cart-close').addEventListener('click', closeCart);
+document.getElementById('cart-overlay').addEventListener('click', closeCart);
+
+// FIX: checkout-btn sin funcionalidad
+document.getElementById('checkout-btn').addEventListener('click', () => {
+  closeCart();
+  setTimeout(() => document.getElementById('checkout-modal').classList.add('open'), 350);
+});
+document.getElementById('checkout-back').addEventListener('click', () => {
+  document.getElementById('checkout-modal').classList.remove('open');
+  cart = [];
+  renderCart();
+  showToast('¡Gracias por tu compra en Canela! 🎁');
+});
+document.getElementById('checkout-modal').addEventListener('click', e => {
+  if (e.target === e.currentTarget)
+    document.getElementById('checkout-modal').classList.remove('open');
+});
+
+// ══════════════════════════════════════════════
+//  CHAT — IA + fallback local
+// ══════════════════════════════════════════════
+const SYSTEM_PROMPT = `Eres "Canela", la asistente virtual de la tienda de regalos "Canela" en Medellín, Colombia.
+Tu personalidad es cálida, elegante y sofisticada con un toque paisa amable.
+Ayudas a los clientes a encontrar el regalo perfecto según su ocasión, presupuesto y gustos.
+Productos disponibles: Vela Canela & Naranja $24.000, Vela Sándalo & Vainilla $28.000, Kit Velas x3 $58.000, Set Cerámica $42.500, Florero Cerámica $45.000, Difusor Rattan $35.000, Aceite Lavanda $18.000, Crema Jazmín $32.000.
+Usa expresiones como "con mucho gusto", "qué alegría", "claro que sí, mi amor".
+Responde en español, en máximo 2-3 oraciones, sin asteriscos ni markdown, recomendando productos concretos con precio.`;
+
+// Respuestas locales inteligentes (se usan si la API no responde)
+const LOCAL_AI = [
+  { k:['hola','buenas','saludos','hey','buenos'],         r:'¡Qué alegría saludarte! Soy Canela, tu asistente de regalos. ¿Para quién buscas el regalo hoy y cuál es la ocasión especial?' },
+  { k:['vela','aromas','aroma','olor','fragancia','incienso'], r:'Con mucho gusto. Nuestras velas artesanales son ideales: la Vela Canela & Naranja ($24.000) es perfecta para ambientes cálidos, y el Kit x3 ($58.000) es el regalo más completo. ¿Tienes algún aroma favorito?' },
+  { k:['cumpleaños','cumpleanos','birthday','años'],       r:'¡Claro que sí! Para cumpleaños te recomiendo el Set de Cerámica ($42.500) o el Kit de Velas x3 ($58.000), ambos llegan en empaque premium de regalo. ¿Cuál es el presupuesto aproximado?' },
+  { k:['mamá','mama','madre','mom','abuela'],              r:'Para mamá nada mejor que la Crema de Jazmín ($32.000) junto con la Vela Sándalo & Vainilla ($28.000). Un dúo que huele a amor puro, con mucho gusto lo empacamos especial.' },
+  { k:['novio','novia','pareja','amor','san valentin','san valentín','enamorado'], r:'Para esa persona especial, el Difusor de Rattan ($35.000) o el Florero de Cerámica ($45.000) son muy románticos. ¿Prefiere algo más decorativo o de cuidado personal?' },
+  { k:['precio','barato','económico','economico','presupuesto','costo','dinero'],  r:'Claro que sí. Desde $18.000 con el Aceite de Lavanda, hasta sets completos de $58.000. Todo viene empacado con amor sin costo adicional. ¿Cuánto tienes en mente?' },
+  { k:['decoración','decoracion','casa','hogar','sala'],   r:'El Florero de Cerámica ($45.000) y el Set Minimalista ($42.500) son nuestros favoritos para decorar hogares. Son piezas únicas de artesanos colombianos, qué alegría tenerte aquí.' },
+  { k:['cuidado','piel','crema','lavanda','aceite','spa'], r:'Para cuidado personal te recomiendo el Aceite de Lavanda ($18.000) o la Crema de Jazmín ($32.000). Ambos son naturales y con un aroma precioso. ¿Los combinamos en un kit?' },
+  { k:['niño','niña','hijo','hija','bebe','bebé'],         r:'Con mucho gusto. Para niños te sugiero la Vela Canela & Naranja ($24.000) para el cuarto del adulto, o el Set de Cerámica ($42.500) como detalle hogareño de la familia. ¿Cuántos años tiene el pequeño?' },
+  { k:['jefe','jefa','compañero','trabajo','empresa','oficina'], r:'Para un regalo corporativo, el Difusor de Rattan ($35.000) o el Florero de Cerámica ($45.000) son perfectos: elegantes, neutros y de muy buen gusto. ¿Necesitas empaque especial?' },
+];
+
+function localResponse(msg) {
+  const low = msg.toLowerCase();
+  const hit = LOCAL_AI.find(r => r.k.some(k => low.includes(k)));
+  return hit
+    ? hit.r
+    : 'Con mucho gusto te ayudo. ¿Podrías contarme más sobre la ocasión, para quién es el regalo y qué presupuesto tienes en mente?';
+}
+
+let chatHistory = [];
+let chatOpen    = false;
+
+const chatWin   = document.getElementById('chat-window');
+const chatMsgs  = document.getElementById('chat-msgs');
+const chatInput = document.getElementById('chat-input');
+const chatSend  = document.getElementById('chat-send');
+
+function toggleChat() {
+  chatOpen = !chatOpen;
+  chatWin.classList.toggle('open', chatOpen);
+  if (chatOpen && chatMsgs.children.length === 0) {
+    appendMsg('¡Qué alegría saludarte! Soy Canela, tu asistente de regalos. ¿Para quién o qué ocasión buscas el regalo perfecto hoy? 🕯️', 'ai');
+  }
+  if (chatOpen) setTimeout(() => chatInput.focus(), 300);
+}
+
+document.getElementById('chat-toggle').addEventListener('click', toggleChat);
+document.getElementById('chat-minimize').addEventListener('click', toggleChat);
+
+function appendMsg(text, sender) {
+  const div = document.createElement('div');
+  div.className = `msg ${sender}`;
+  div.innerHTML = `
+    <div class="msg-av">${sender==='ai'?'C':'🙂'}</div>
+    <div class="msg-bubble">${text}</div>
+  `;
+  chatMsgs.appendChild(div);
+  chatMsgs.scrollTop = chatMsgs.scrollHeight;
+}
+
+function showTyping() {
+  const div = document.createElement('div');
+  div.className = 'msg ai'; div.id = 'typing-ind';
+  div.innerHTML = `<div class="msg-av">C</div><div class="msg-bubble"><div class="typing-wrap"><div class="typing-dot"></div><div class="typing-dot"></div><div class="typing-dot"></div></div></div>`;
+  chatMsgs.appendChild(div);
+  chatMsgs.scrollTop = chatMsgs.scrollHeight;
+}
+function removeTyping() { document.getElementById('typing-ind')?.remove(); }
+
+async function sendMessage() {
+  const msg = chatInput.value.trim();
+  if (!msg) return;
+  chatInput.value    = '';
+  chatInput.disabled = true;
+  chatSend.disabled  = true;
+
+  appendMsg(msg, 'user');
+  chatHistory.push({ role:'user', content: msg });
+  showTyping();
+
+  let reply = '';
+
+  try {
+    // Intento con la API de Anthropic
+    // FIX: se agrega el header anthropic-version que es obligatorio
+    const res = await fetch('https://api.anthropic.com/v1/messages', {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        'anthropic-version': '2023-06-01',
+        'anthropic-dangerous-direct-browser-access': 'true'
+      },
+      body: JSON.stringify({
+        model: 'claude-haiku-4-5-20251001',
+        max_tokens: 300,
+        system: SYSTEM_PROMPT,
+        messages: chatHistory
+      })
+    });
+    if (res.ok) {
+      const data = await res.json();
+      reply = data.content?.[0]?.text || '';
+    }
+  } catch (_) { /* sin conexión o CORS → usar fallback */ }
+
+  // Fallback local si la API no respondió
+  if (!reply) {
+    await new Promise(r => setTimeout(r, 900)); // simula latencia
+    reply = localResponse(msg);
+  }
+
+  removeTyping();
+  appendMsg(reply, 'ai');
+  chatHistory.push({ role:'assistant', content: reply });
+  chatInput.disabled = false;
+  chatSend.disabled  = false;
+  chatInput.focus();
+}
+
+chatSend.addEventListener('click', sendMessage);
+chatInput.addEventListener('keydown', e => {
+  if (e.key === 'Enter' && !e.shiftKey) sendMessage();
+});
+
+// ══════════════════════════════════════════════
+//  INICIALIZAR ÍCONOS LUCIDE
+//  FIX: llamar createIcons() UNA SOLA VEZ sin argumentos
+//  (escanea todo el DOM, incluyendo el contenido estático)
+// ══════════════════════════════════════════════
+lucide.createIcons();
+</script>
+</body>
+</html>
